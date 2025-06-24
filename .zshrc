@@ -118,41 +118,8 @@ eval "$(pyenv init -)"
 
 ### Fix for making Docker plugin work
 autoload -U compinit && compinit
-###
 
-# The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/j.vos/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/j.vos/Downloads/google-cloud-sdk/path.zsh.inc'; fi
-
-# # The next line enables shell command completion for gcloud.
-if [ -f '/Users/j.vos/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/j.vos/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
-export PATH="/usr/local/opt/qt@5/bin:$PATH"
-# # export DBT_PROFILES_DIR=profiles
-
-# # >>> conda initialize >>>
-# # !! Contents within this block are managed by 'conda init' !!
-# __conda_setup="$('/usr/local/Caskroom/miniconda/base/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
-# if [ $? -eq 0 ]; then
-#     eval "$__conda_setup"
-# else
-#     if [ -f "/usr/local/Caskroom/miniconda/base/etc/profile.d/conda.sh" ]; then
-#         . "/usr/local/Caskroom/miniconda/base/etc/profile.d/conda.sh"
-#     else
-#         export PATH="/usr/local/Caskroom/miniconda/base/bin:$PATH"
-#     fi
-# fi
-# unset __conda_setup
-# <<< conda initialize <<<
-
-export DOCKER_HOST="unix:///Users/j.vos/.colima/default/docker.sock"
-# export DOCKER_CONFIG=${DOCKER_CONFIG:-$HOME/.docker}
-
-
-
-export AIRFLOW_BUSINESS_UNIT=sales_revenue
-export USE_GKE_GCLOUD_AUTH_PLUGIN=True
-export DDU_name=sales_revenue
-export AIRFLOW_PYTHON_VERSION=3.10
-export AIRFLOW_VERSION=2.5.3
-alias lzd='lazydocker'
-source <(fzf --zsh) # brew install fzf
+if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
+  tmux attach-session -t default || tmux new-session -s default
+fi
 

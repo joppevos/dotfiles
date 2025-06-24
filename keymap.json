@@ -1,32 +1,42 @@
+// In your ~/.config/zed/keymap.json
+// Ensure this is wrapped in a top-level array `[` ... `]` if it's your only context block,
+// or merge the "bindings" object if you already have this context defined.
 [
   {
-    "context": "Editor && VimControl && !VimWaiting && !menu",
+    "context": "Editor && VimControl && !VimWaiting && !menu", // Using the context you provided
     "bindings": {
-      "space y": "editor::CopyToClipboard",
-      "space p": "editor::PasteFromClipboard",
+      // --- Your Existing Bindings ---
       "space f f": "file_finder::Toggle",
       "space f w": "workspace::NewSearch",
       "space o": "tab_switcher::Toggle",
-      "space t": "workspace::NewCenterTerminal",
+      "ctrl-`": "terminal_panel::ToggleFocus",
       "space q": "pane::CloseActiveItem",
       "space g f": "editor::Format",
-      "space g r": "editor::Refactor",
-      "space g b": "editor::ToggleGitBlame",
-      "space g p": "git::Pull",
-      "space g c": "git::CompareWithBranch",
-      "space v l": "git::ShowLog",
-      "space v d": "git::CompareLastVersion",
-      "g D": "editor::GotoDefinition",
-      "g r": "editor::RenameSymbol",
-      "g ;": "editor::JumpToLastChange",
-      "g ,": "editor::JumpToNextChange",
       "z C": "editor::FoldAll",
       "z O": "editor::UnfoldAll",
-      "leader d": "diagnostics::Deploy",
-      "leader h": "workspace::ToggleLeftDock",
-      "leader e": "workspace::ToggleExplorer",
-      "leader /": "workspace::NewSearch"
+      "space p": "pane::RevealInProjectPanel",
+      "space h": "workspace::ToggleZoom",
+      "space g b": "git::Branch", // You already have this
+      "space g m": "git_panel::ToggleFocus", // You already have this
+      "space g o": "editor::OpenPermalinkToLine",
+
+      "space space m": [
+        "projects::OpenRecent",
+        {
+          "create_new_window": false
+        }
+      ]
+    } // End of bindings object
+  }, // End of context block
+
+  // --- Optional: Add bindings for other contexts if needed ---
+  // Example: AI Commit Generation (needs GitPanel context)
+  // If you want to ensure the default works or rebind it:
+  {
+    "context": "GitPanel",
+    "bindings": {
+      "alt-tab": "git::GenerateCommitMessage" // Default binding
     }
   }
-]
-
+  // Add more entries to the top-level array for different contexts as needed
+] // End of top-level array
