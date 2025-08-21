@@ -15,11 +15,13 @@
       "z C": "editor::FoldAll",
       "z O": "editor::UnfoldAll",
       "space p": "pane::RevealInProjectPanel",
-      "space h": "workspace::ToggleZoom",
-      "space g b": "git::Branch", // You already have this
+      // "space h": "workspace::CloseAllDocks",
+      "space g h": "git::Branch", // You already have this
       "space g m": "git_panel::ToggleFocus", // You already have this
       "space g o": "editor::OpenPermalinkToLine",
+      "space w u": "workspace::CloseInactiveTabsAndPanes",
 
+      "ctrl-w z": "workspace::ToggleZoom",
       "space space m": [
         "projects::OpenRecent",
         {
@@ -37,6 +39,52 @@
     "bindings": {
       "alt-tab": "git::GenerateCommitMessage" // Default binding
     }
-  }
+  },
   // Add more entries to the top-level array for different contexts as needed
-] // End of top-level array
+  {
+    "bindings": {
+      "cmd-h": null
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-w t": "workspace::ToggleZoom",
+      "ctrl-u": "terminal::Clear",
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      ", n": "project_panel::ToggleFocus",
+      "a": "project_panel::NewFile",
+      "A": "project_panel::NewDirectory",
+      "r": "project_panel::Rename",
+      "d": "project_panel::Delete",
+      "x": "project_panel::Cut",
+      "c": "project_panel::Copy",
+      "p": "project_panel::Paste",
+      // Close project panel as project file panel on the right
+      ", q": "workspace::ToggleLeftDock",
+      ", e": "workspace::ToggleLeftDock",
+      ":": "command_palette::Toggle",
+      "%": "project_panel::NewFile",
+      "/": "project_panel::NewSearchInDirectory",
+      "enter": "project_panel::OpenPermanent",
+      "escape": "project_panel::ToggleFocus",
+      "h": "project_panel::CollapseSelectedEntry",
+      "j": "menu::SelectNext",
+      "k": "menu::SelectPrevious",
+      "l": "project_panel::ExpandSelectedEntry",
+      "o": "project_panel::OpenPermanent",
+      "s": "project_panel::Open",
+      "shift-d": "project_panel::Delete",
+      "shift-r": "project_panel::Rename",
+      "t": "project_panel::OpenPermanent",
+      "v": "project_panel::OpenPermanent",
+      "shift-g": "menu::SelectLast",
+      "g g": "menu::SelectFirst",
+      "-": "project_panel::SelectParent"
+    }
+  }
+]

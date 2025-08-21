@@ -1,0 +1,88 @@
+{
+  "features": {
+    "edit_prediction_provider": "copilot"
+  },
+  "bottom_dock_layout": "right_aligned",
+  "tab_size": 2,
+  "agent": {
+    "play_sound_when_agent_done": true,
+    "always_allow_tool_actions": true,
+    "default_profile": "ask",
+    "inline_assistant_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-latest"
+    },
+    "default_model": {
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-latest"
+    }
+  },
+  "theme": "Catppuccin Mocha",
+  "vim_mode": true,
+  "vim": {
+    // "always": use system clipboard
+    // "never": don't use system clipboard
+    // "on_yank": use system clipboard for yank operations
+    "use_system_clipboard": "always"
+  },
+  "ui_font_size": 16,
+  // disable cursor blink
+  "cursor_blink": false,
+  // use relative line s
+  "relative_line_numbers": true,
+  // hide the scroll bar
+  "scrollbar": { "show": "never" },
+  // allow cursor to reach edgess of screen
+  "vertical_scroll_margin": 0,
+  "context": "Dock",
+  "bindings": {
+    "ctrl-w h": ["workspace::ActivatePaneInDirection", "Left"],
+    "ctrl-w l": ["workspace::ActivatePaneInDirection", "Right"],
+    "ctrl-w k": ["workspace::ActivatePaneInDirection", "Up"],
+    "ctrl-w j": ["workspace::ActivatePaneInDirection", "Down"],
+    // ... or other keybindings
+    "cursor_blink": false,
+    "relative_line_numbers": true,
+    "scrollbar": {
+      "show": "never"
+    },
+    "vertical_scroll_margin": 0,
+    "tab_bar": {
+      "show": false
+    },
+    "toolbar": {
+      "breadcrumbs": true,
+      "quick_actions": false
+    }
+  },
+  "autosave": "on_focus_change",
+  "lsp": {
+    "pyright": {
+      "settings": {
+        "python.analysis": {
+          "diagnosticMode": "workspace",
+          "typeCheckingMode": "off"
+        },
+        "python": {
+          "pythonPath": "~/github/adtech-auction/projects/pipeline/.venv/bin/python"
+        }
+      }
+    }
+  },
+  "format_on_save": "off",
+
+  // font used to render text in the editor
+  "buffer_font_size": 14,
+  "buffer_font_family": "TX-02",
+  "buffer_line_height": {
+    "custom": 1.25
+  },
+  "terminal": {
+    "dock": "right",
+    "font_size": 14,
+    "font_family": "TX-02",
+    "line_height": {
+      "custom": 1.25
+    }
+  }
+}
