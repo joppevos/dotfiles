@@ -86,5 +86,11 @@
       "g g": "menu::SelectFirst",
       "-": "project_panel::SelectParent"
     }
+  },
+  {
+    "context": "GitPanel",
+    "bindings": {
+      "ctrl-g p": "git::Push"
+    }
   }
 ]

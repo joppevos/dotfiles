@@ -1,4 +1,15 @@
 {
+  "ssh_connections": [
+    {
+      "host": "raspberrypi.local",
+      "username": "joppevos",
+      "projects": [
+        {
+          "paths": ["/home/joppevos/vhscraper"]
+        }
+      ]
+    }
+  ],
   "features": {
     "edit_prediction_provider": "copilot"
   },
@@ -7,7 +18,7 @@
   "agent": {
     "play_sound_when_agent_done": true,
     "always_allow_tool_actions": true,
-    "default_profile": "ask",
+    "default_profile": "write",
     "inline_assistant_model": {
       "provider": "anthropic",
       "model": "claude-sonnet-4-latest"
@@ -56,19 +67,6 @@
     }
   },
   "autosave": "on_focus_change",
-  "lsp": {
-    "pyright": {
-      "settings": {
-        "python.analysis": {
-          "diagnosticMode": "workspace",
-          "typeCheckingMode": "off"
-        },
-        "python": {
-          "pythonPath": "~/github/adtech-auction/projects/pipeline/.venv/bin/python"
-        }
-      }
-    }
-  },
   "format_on_save": "off",
 
   // font used to render text in the editor
@@ -83,6 +81,26 @@
     "font_family": "TX-02",
     "line_height": {
       "custom": 1.25
+    }
+  },
+  "languages": {
+    "Python": {
+      "language_servers": ["pyright", "ruff"],
+      "format_on_save": "on",
+      "formatter": [
+        {
+          "code_actions": {
+            "source.organizeImports.ruff": true,
+            "source.fixAll.ruff": true
+          }
+        },
+        {
+          "language_server": {
+            "name": "ruff"
+          }
+        }
+      ],
+      "show_edit_predictions": false
     }
   }
 }
