@@ -69,7 +69,6 @@ nnoremap ]] :action MethodDown<CR>
 
 " Yank to clipboard
 map <leader>y "+y
-map <leader>y "+y
 
 " Greatest remap EVER!!
 " Let me explain, this remap while in visiual mode
@@ -84,7 +83,7 @@ vnoremap <C-p> "_dP
 nnoremap <leader>ff :action GotoFile<CR>
 noremap <Leader>fw :action FindInPath<CR>
 nnoremap fa :action GotoAction<CR>
-nnoremap <leader>fo     :action RecentFiles<CR>
+nnoremap <leader>fo    :action RecentFiles<CR>
 
 nmap gD :action GotoImplementation<CR>
 map <leader>gr     :action Refactorings.QuickListPopupAction<CR>

@@ -1,34 +1,75 @@
 {
+  "cli_default_open_behavior": "existing_window",
+  "diff_view_style": "unified",
+  "disable_ai": true,
+  "edit_predictions": {
+    "provider": "copilot"
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "right"
+  },
+  "collaboration_panel": {
+    "dock": "right"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "enable_feedback": false,
+    "tool_permissions": {
+      "default": "allow"
+    },
+    "dock": "left",
+    "default_model": {
+      "provider": "liteLLM proxy",
+      "model": "claude-opus-4-6"
+    },
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "agent_servers": {
+    "opencode": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    }
+  },
+  "colorize_brackets": true,
   "ssh_connections": [
     {
       "host": "raspberrypi.local",
       "username": "joppevos",
+      "args": [],
       "projects": [
+        {
+          "paths": ["/home/joppevos"]
+        },
+        {
+          "paths": ["/home/joppevos/mealie"]
+        },
         {
           "paths": ["/home/joppevos/vhscraper"]
         }
       ]
+    },
+    {
+      "host": "192.168.178.60",
+      "username": "beevos",
+      "args": [],
+      "projects": [
+        {
+          "paths": ["/home/beevos"]
+        }
+      ]
     }
   ],
-  "features": {
-    "edit_prediction_provider": "copilot"
-  },
   "bottom_dock_layout": "right_aligned",
   "tab_size": 2,
-  "agent": {
-    "play_sound_when_agent_done": true,
-    "always_allow_tool_actions": true,
-    "default_profile": "write",
-    "inline_assistant_model": {
-      "provider": "anthropic",
-      "model": "claude-sonnet-4-latest"
-    },
-    "default_model": {
-      "provider": "anthropic",
-      "model": "claude-sonnet-4-latest"
-    }
-  },
-  "theme": "Catppuccin Mocha",
+  "theme": "macOS Classic Dark",
   "vim_mode": true,
   "vim": {
     // "always": use system clipboard
@@ -40,11 +81,11 @@
   // disable cursor blink
   "cursor_blink": false,
   // use relative line s
-  "relative_line_numbers": true,
+  "relative_line_numbers": "enabled",
   // hide the scroll bar
   "scrollbar": { "show": "never" },
-  // allow cursor to reach edgess of screen
-  "vertical_scroll_margin": 0,
+  // allow cursor to not reach edgess of screen
+  "vertical_scroll_margin": 8,
   "context": "Dock",
   "bindings": {
     "ctrl-w h": ["workspace::ActivatePaneInDirection", "Left"],
@@ -85,15 +126,18 @@
   },
   "languages": {
     "Python": {
-      "language_servers": ["pyright", "ruff"],
+      "language_servers": [
+        "ty",
+        "ruff",
+        "!basedpyright",
+        "!pyrefly",
+        "!pyright",
+        "!pylsp"
+      ],
       "format_on_save": "on",
       "formatter": [
-        {
-          "code_actions": {
-            "source.organizeImports.ruff": true,
-            "source.fixAll.ruff": true
-          }
-        },
+        { "code_action": "source.organizeImports.ruff" },
+        { "code_action": "source.fixAll.ruff" },
         {
           "language_server": {
             "name": "ruff"
@@ -101,6 +145,58 @@
         }
       ],
       "show_edit_predictions": false
+    }
+  },
+  "context_servers": {
+    "dp-devinfra": {
+      "enabled": true,
+      "remote": false,
+      "command": "dp-devinfra",
+      "args": ["mcp"],
+      "env": {}
+    },
+    "mcp-server-github": {
+      "enabled": true
+    },
+    "bigquery": {
+      "command": "/Users/j.vos/github/toolbox",
+      "args": ["--prebuilt", "bigquery", "--stdio"],
+      "env": {
+        "BIGQUERY_PROJECT": "dhh-ncr-stg"
+      }
+    }
+  },
+  "language_models": {
+    "openai_compatible": {
+      "liteLLM proxy": {
+        "api_url": "http://localhost:36253/v1",
+        "available_models": [
+          {
+            "name": "claude-opus-4-6",
+            "max_tokens": 200000,
+            "max_output_tokens": 32000,
+            "max_completion_tokens": 200000,
+            "capabilities": {
+              "tools": true,
+              "images": false,
+              "parallel_tool_calls": false,
+              "prompt_cache_key": false,
+              "chat_completions": true
+            }
+          }
+        ]
+      }
+    },
+    "openai": {
+      "api_url": "http://localhost:36253/v1",
+
+      "available_models": [
+        {
+          "name": "claude-opus-4-6",
+          "display_name": "claude-opus-4-6",
+          "max_tokens": 2000000
+        }
+      ]
     }
   }
 }

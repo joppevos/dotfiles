@@ -1,79 +1,60 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
 ZSH_THEME="agnoster"
+# hide user@host from the prompt when in an ssh session
+DEFAULT_USER="j.vos"
 
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
+export ZVM_VI_ESCAPE_BINDKEY=jj
+export ZVM_INIT_MODE=sourcing
 
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
+# speed
+DISABLE_AUTO_UPDATE="true"
+DISABLE_MAGIC_FUNCTIONS="true"
+DISABLE_COMPFIX="true"
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE="20"
+ZSH_AUTOSUGGEST_USE_ASYNC=1
 
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions autojump vi-mode docker docker-compose kubectl kube-ps1)
+plugins=(
+  git
+  autojump
+  zsh-autosuggestions
+  zsh-syntax-highlighting
+  zsh-vi-mode
+  zsh-fzf-history-search
+)
 
 source $ZSH/oh-my-zsh.sh
 
+export EDITOR='nvim'
+
+# Plugins / completions
+[ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
+
+# Created by `pipx` on 2024-05-13 14:45:20
+export PATH="$PATH:/Users/j.vos/.local/bin"
+
+export PATH=/opt/homebrew/bin:$PATH
+
+# https://github.com/wbolster/plyvel/issues/100
+export LIBRARY_PATH="$LIBRARY_PATH:$(brew --prefix)/lib"
+export CPATH="$CPATH:$(brew --prefix)/include"
+
+eval "$(direnv hook zsh)"
+
+## ALIASES
+alias lzd='lazydocker'
+alias adhoc='jira issue create -tTask -C 'vendor-data-platform' -a$(jira me)  -P VDATA-7125'
+alias ticket='jira issue create -tTask -C 'vendor-data-platform' -a$(jira me)'
+
+if type lsd &> /dev/null; then
+  alias ls=lsd
+fi
+alias lls='ls -lh --sort=size --reverse'
+alias llt='ls -lrt'
+
+export VAULT_ADDR='https://vault.deliveryhero.io'
+source <(fzf --zsh)
 
 ##########
 # HISTORY
@@ -82,7 +63,7 @@ source $ZSH/oh-my-zsh.sh
 HISTFILE=$HOME/.zsh_history
 HISTSIZE=500000
 SAVEHIST=500000
-
+setopt appendhistory
 setopt INC_APPEND_HISTORY     # Immediately append to history file.
 setopt EXTENDED_HISTORY       # Record timestamp in history.
 setopt HIST_EXPIRE_DUPS_FIRST # Expire duplicate entries first when trimming history.
@@ -94,53 +75,52 @@ setopt HIST_SAVE_NO_DUPS      # Dont write duplicate entries in the history file
 setopt SHARE_HISTORY          # Share history between all sessions.
 unsetopt HIST_VERIFY          # Execute commands using history (e.g.: using !$) immediately
 
+alias lkubectl-prod-dwh="kubectl --kubeconfig=$HOME/.kube/config_aws --context=eu01-prd01"
 
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/j.vos/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/j.vos/google-cloud-sdk/path.zsh.inc'; fi
 
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/j.vos/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/j.vos/google-cloud-sdk/completion.zsh.inc'; fi
+eval "$(uv generate-shell-completion zsh)"
 
-# User configuration
+export PATH="$PATH:/Users/j.vos/bin"
+source ~/.gemini/.env
+export BIGQUERY_PROJECT=dhh-ncr-stg
 
-# Escape with jj instead of ESc, since IDE will loce focus on terminal with esc
-bindkey -M viins 'jj' vi-cmd-mode
-export EDITOR=nvim
+# dbt
+alias dbtf=/Users/j.vos/.local/bin/dbt
 
-# export MANPATH="/usr/local/man:$MANPATH"
+# opencode
+export PATH=/Users/j.vos/.opencode/bin:$PATH
 
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
+# bun completions
+[ -s "/Users/j.vos/.bun/_bun" ] && source "/Users/j.vos/.bun/_bun"
+bindkey -v
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 
-# Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
+# Added by git-ai installer on Tue Apr 28 10:19:44 CEST 2026
+export PATH="/Users/j.vos/.git-ai/bin:$PATH"
 
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
+export KUBECONFIG=~/.kube/config:~/.kube/config_aws
 
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
+# Secrets that shouldn't live in a tracked dotfiles repo (JIRA_API_TOKEN, DRONE_TOKEN, ...)
+[ -f ~/.zshrc.secrets ] && source ~/.zshrc.secrets
 
-alias cat='bat --paging=never'
+# base16-tmux needs this to actually render its themed status bar
+export TINTED_TMUX_OPTION_STATUSBAR=1
 
-[ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
-export PATH="/usr/local/opt/node@16/bin:$PATH"
-  source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-# pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init -)"
-
-### Fix for making Docker plugin work
-autoload -U compinit && compinit
-
-if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
-  tmux attach-session -t default || tmux new-session -s default
+# Auto-attach to tmux on every new interactive shell, but never inside an IDE's
+# integrated terminal (Zed / JetBrains) — both spawn a login shell that isn't
+# expecting to be replaced by `exec`, and hijacking it breaks their terminal UX.
+if [[ $- == *i* ]] && command -v tmux &>/dev/null && [[ -z "$TMUX" ]]; then
+  case "$TERM_PROGRAM" in
+    zed) ;; # Zed's integrated terminal: don't hijack it
+    *)
+      if [[ "$TERMINAL_EMULATOR" != "JetBrains-JediTerm" && -z "$INTELLIJ_ENVIRONMENT_READER" ]]; then
+        exec tmux new-session -A -s main
+      fi
+      ;;
+  esac
 fi
-

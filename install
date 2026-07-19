@@ -1,17 +1,16 @@
 XDG_CONFIG_HOME="$HOME/.config"
 
-# git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
-# install powerline fonts
-# git clone https://github.com/powerline/fonts.git
-# cd fonts 
-# ./install.sh
+ln -nfs "$(pwd)/.hammerspoon"     "$HOME/.hammerspoon"
+ln -nfs "$(pwd)/.zshrc"           "$HOME/.zshrc"
+ln -nfs "$(pwd)/.tmux.conf"       "$HOME/.tmux.conf"
+ln -nfs "$(pwd)/.gitconfig"       "$HOME/.gitconfig"
+ln -nfs "$(pwd)/.ideavimrc"       "$HOME/.ideavimrc"
+ln -nfs "$(pwd)/keymap.json"      "$XDG_CONFIG_HOME/zed/keymap.json"
+ln -nfs "$(pwd)/settings.json"    "$XDG_CONFIG_HOME/zed/settings.json"
+ln -nfs "$(pwd)/nvim"             "$XDG_CONFIG_HOME/nvim"
 
-ln -nfs "$(pwd)/.hammerspoon"            "$HOME/.hammerspoon"
-# ln -nfs "$(pwd)/zsh/.zshrc"             "$HOME/.zshrc"
-# ln -nfs "$(pwd)/tmux/.tmux.conf"             "$HOME/.tmux.conf"
-# ln -nfs "$(pwd)/nvim"               "$XDG_CONFIG_HOME/nvim"
-# ln -nfs "$(pwd)/nvchad_config"               "$XDG_CONFIG_HOME/nvim/lua/custom"
-ln -nfs "$(pwd)/keymap.json"               "$XDG_CONFIG_HOME/zed/keymap.json"
+mkdir -p "$XDG_CONFIG_HOME/ghostty"
+ln -nfs "$(pwd)/ghostty/config"   "$XDG_CONFIG_HOME/ghostty/config"
 
-
-
+# tmux plugin manager — required for the @plugin declarations in .tmux.conf to load
+[ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm

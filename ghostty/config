@@ -1,0 +1,25 @@
+font-size = 18
+window-decoration = false
+window-padding-x = 0
+window-padding-y = 0
+window-save-state = always
+resize-overlay = never
+
+theme = light:Gruvbox Light,dark:Gruvbox Dark
+
+# left Option drives Alt-based bindings (word-nav below, Claude Code's
+# alt+ shortcuts); right Option is left alone for composed input (⌥e e -> é)
+macos-option-as-alt = left
+
+unfocused-split-opacity = 0.7
+unfocused-split-fill = #1d2021
+
+keybind = alt+left=esc:b
+keybind = alt+right=esc:f
+# multiline input in TUIs (e.g. Claude Code) instead of submitting
+keybind = shift+enter=text:\n
+
+# Cherry-picked from fatih/dotfiles (https://github.com/fatih/dotfiles).
+# Deliberately skipped: fish shell-integration/command overrides and the
+# C-f-prefix tmux passthrough keybinds — this setup uses zsh + tmux with
+# a C-a prefix, so terminal-level tmux keybind passthrough isn't needed.

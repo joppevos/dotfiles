@@ -12,6 +12,7 @@
       "ctrl-`": "terminal_panel::ToggleFocus",
       "space q": "pane::CloseActiveItem",
       "space g f": "editor::Format",
+      "ctrl-w /": "pane::SplitVertical",
       "z C": "editor::FoldAll",
       "z O": "editor::UnfoldAll",
       "space p": "pane::RevealInProjectPanel",
@@ -44,6 +45,11 @@
   {
     "bindings": {
       "cmd-h": null
+    }
+  },
+  {
+    "bindings": {
+      "cmd-alt-h": "search::ToggleReplace"
     }
   },
   {
