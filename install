@@ -1,16 +1,33 @@
-XDG_CONFIG_HOME="$HOME/.config"
+#!/bin/sh
+set -eu
 
-ln -nfs "$(pwd)/.hammerspoon"     "$HOME/.hammerspoon"
-ln -nfs "$(pwd)/.zshrc"           "$HOME/.zshrc"
-ln -nfs "$(pwd)/.tmux.conf"       "$HOME/.tmux.conf"
-ln -nfs "$(pwd)/.gitconfig"       "$HOME/.gitconfig"
-ln -nfs "$(pwd)/.ideavimrc"       "$HOME/.ideavimrc"
-ln -nfs "$(pwd)/keymap.json"      "$XDG_CONFIG_HOME/zed/keymap.json"
-ln -nfs "$(pwd)/settings.json"    "$XDG_CONFIG_HOME/zed/settings.json"
-ln -nfs "$(pwd)/nvim"             "$XDG_CONFIG_HOME/nvim"
+repo=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+config_home=${XDG_CONFIG_HOME:-"$HOME/.config"}
 
-mkdir -p "$XDG_CONFIG_HOME/ghostty"
-ln -nfs "$(pwd)/ghostty/config"   "$XDG_CONFIG_HOME/ghostty/config"
+while IFS='|' read -r source target; do
+    source="$repo/$source"
+    if [ -L "$target" ] && [ "$(readlink "$target")" = "$source" ]; then
+        continue
+    fi
+    if [ -e "$target" ] || [ -L "$target" ]; then
+        printf 'Move or back up this existing path before retrying: %s\n' "$target" >&2
+        exit 1
+    fi
+
+    mkdir -p "$(dirname "$target")"
+    ln -s "$source" "$target"
+done <<EOF
+.hammerspoon|$HOME/.hammerspoon
+.zshrc|$HOME/.zshrc
+.tmux.conf|$HOME/.tmux.conf
+.gitconfig|$HOME/.gitconfig
+.ideavimrc|$HOME/.ideavimrc
+keymap.json|$config_home/zed/keymap.json
+settings.json|$config_home/zed/settings.json
+nvim|$config_home/nvim
+ghostty/config|$config_home/ghostty/config
+omp/config.yml|$HOME/.omp/agent/config.yml
+EOF
 
 # tmux plugin manager — required for the @plugin declarations in .tmux.conf to load
 [ -d ~/.tmux/plugins/tpm ] || git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm

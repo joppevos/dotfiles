@@ -5,7 +5,7 @@ window-padding-y = 0
 window-save-state = always
 resize-overlay = never
 
-theme = light:Gruvbox Light,dark:Gruvbox Dark
+theme = GitHub Dark High Contrast
 
 # left Option drives Alt-based bindings (word-nav below, Claude Code's
 # alt+ shortcuts); right Option is left alone for composed input (⌥e e -> é)

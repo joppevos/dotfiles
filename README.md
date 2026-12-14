@@ -1,21 +1,31 @@
 # dotfiles
 
-Personal machine setup: zsh, tmux, Ghostty, neovim (AstroVim), Zed,
-IntelliJ (IdeaVim), hammerspoon.
+Personal machine setup: zsh, tmux, Ghostty, Neovim (AstroVim), Zed,
+IntelliJ (IdeaVim), Hammerspoon, and Oh My Pi (OMP).
 
 ## Install
 
+Install [Homebrew](https://brew.sh/). Then run these commands from this repo:
+
 ```sh
+brew bundle
 ./install
 ```
 
-Symlinks the configs in this repo to their expected locations, and clones
-[TPM](https://github.com/tmux-plugins/tpm) (tmux plugin manager) if it's not
-already present. After installing, open tmux and press `prefix I` (`C-a I`)
-to install the tmux plugins themselves.
+The Brewfile installs the core tools, not every package from the old Mac.
+The installer links the config files and clones [TPM](https://github.com/tmux-plugins/tpm).
+If a destination contains a different file or link, the installer stops.
+Move that path to a backup location and run the installer again.
 
-Also symlinks `.gitconfig` and `.ideavimrc` to `$HOME`, and `settings.json`
-to `~/.config/zed/settings.json`.
+Open tmux and press `C-a I` to install the tmux plugins.
+
+For the full prompt and key bindings, install [Oh My Zsh](https://ohmyz.sh/).
+Install these plugins in `${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/plugins`:
+
+- [Zsh Autosuggestions](https://github.com/zsh-users/zsh-autosuggestions)
+- [Zsh Syntax Highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
+- [Zsh Vi Mode](https://github.com/jeffreytse/zsh-vi-mode)
+- [Zsh FZF History Search](https://github.com/joshskidmore/zsh-fzf-history-search).
 
 Global git ignore (separate from this repo's own `.gitignore`) is set up
 once, manually, and not managed by `install`:
@@ -61,14 +71,28 @@ reproduces the same plugin set.
 
 ## Ghostty
 
-`ghostty/config` is symlinked to `~/.config/ghostty/config` (the only path
-Ghostty actually reads — no file extension). Cherry-picked a few settings
-from [fatih/dotfiles](https://github.com/fatih/dotfiles): auto light/dark
-theme switching, `macos-option-as-alt = left` (left Option drives Alt
-bindings, right Option stays free for composed input), `shift+enter` for
-multiline input in TUIs like Claude Code, and unfocused-split dimming.
-Skipped his fish-shell integration and `C-f`-prefix tmux passthrough
-keybinds, since this setup uses zsh + tmux with a `C-a` prefix instead.
+The installer links `ghostty/config` to `~/.config/ghostty/config`.
+This config uses the GitHub Dark High Contrast theme.
+Left Option sends Alt shortcuts. Right Option stays available for text input.
+Shift+Enter sends multiline input in supported terminal apps.
+
+## Oh My Pi
+
+Install OMP from [omp.sh](https://omp.sh/).
+Run `omp login openai-codex` to sign in on the new Mac.
+
+The installer links `omp/config.yml` to `~/.omp/agent/config.yml`.
+This file stores model roles, interface preferences, and extension preferences.
+Credentials, plugins, skills, databases, and session history stay outside this repo.
+
+## Before you migrate
+
+1. Make an encrypted backup of local files and app data. Keep the old Mac until you test the new one.
+2. Save unpushed branches and untracked files from active repositories.
+3. Use a password manager or encrypted backup for shell secrets, local config, and recovery codes.
+4. Configure SSH on the new Mac. Restore the personal GitHub host alias if your Git remote uses it.
+5. Sign in again to GitHub, cloud CLIs, and other work tools. Re-create Kubernetes contexts through the approved work setup.
+6. Reinstall private CLI tools, OMP skills, and extensions from their original sources.
 
 ## IntelliJ / IdeaVim
 

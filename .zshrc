@@ -3,7 +3,7 @@ export ZSH="$HOME/.oh-my-zsh"
 
 ZSH_THEME="agnoster"
 # hide user@host from the prompt when in an ssh session
-DEFAULT_USER="j.vos"
+DEFAULT_USER="$USER"
 
 export ZVM_VI_ESCAPE_BINDKEY=jj
 export ZVM_INIT_MODE=sourcing
@@ -24,7 +24,7 @@ plugins=(
   zsh-fzf-history-search
 )
 
-source $ZSH/oh-my-zsh.sh
+[ -r "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 export EDITOR='nvim'
 
@@ -32,7 +32,7 @@ export EDITOR='nvim'
 [ -f /opt/homebrew/etc/profile.d/autojump.sh ] && . /opt/homebrew/etc/profile.d/autojump.sh
 
 # Created by `pipx` on 2024-05-13 14:45:20
-export PATH="$PATH:/Users/j.vos/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 
 export PATH=/opt/homebrew/bin:$PATH
 
@@ -40,7 +40,7 @@ export PATH=/opt/homebrew/bin:$PATH
 export LIBRARY_PATH="$LIBRARY_PATH:$(brew --prefix)/lib"
 export CPATH="$CPATH:$(brew --prefix)/include"
 
-eval "$(direnv hook zsh)"
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
 
 ## ALIASES
 alias lzd='lazydocker'
@@ -54,7 +54,7 @@ alias lls='ls -lh --sort=size --reverse'
 alias llt='ls -lrt'
 
 export VAULT_ADDR='https://vault.deliveryhero.io'
-source <(fzf --zsh)
+command -v fzf >/dev/null && source <(fzf --zsh)
 
 ##########
 # HISTORY
@@ -78,24 +78,24 @@ unsetopt HIST_VERIFY          # Execute commands using history (e.g.: using !$) 
 alias lkubectl-prod-dwh="kubectl --kubeconfig=$HOME/.kube/config_aws --context=eu01-prd01"
 
 # The next line updates PATH for the Google Cloud SDK.
-if [ -f '/Users/j.vos/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/j.vos/google-cloud-sdk/path.zsh.inc'; fi
+if [ -f "$HOME/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/google-cloud-sdk/path.zsh.inc"; fi
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/j.vos/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/j.vos/google-cloud-sdk/completion.zsh.inc'; fi
-eval "$(uv generate-shell-completion zsh)"
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
+command -v uv >/dev/null && eval "$(uv generate-shell-completion zsh)"
 
-export PATH="$PATH:/Users/j.vos/bin"
-source ~/.gemini/.env
+export PATH="$PATH:$HOME/bin"
+[ -r "$HOME/.gemini/.env" ] && source "$HOME/.gemini/.env"
 export BIGQUERY_PROJECT=dhh-ncr-stg
 
 # dbt
-alias dbtf=/Users/j.vos/.local/bin/dbt
+alias dbtf="$HOME/.local/bin/dbt"
 
 # opencode
-export PATH=/Users/j.vos/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 
 # bun completions
-[ -s "/Users/j.vos/.bun/_bun" ] && source "/Users/j.vos/.bun/_bun"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 bindkey -v
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"

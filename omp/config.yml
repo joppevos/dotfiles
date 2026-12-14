@@ -1,0 +1,78 @@
+modelRoles:
+  slow: openai-codex/gpt-6.2-astra:xhigh
+  plan: openai-codex/gpt-6.1-sol:high
+  vision: openai-codex/gpt-6.1-sol:medium
+  designer: openai-codex/gpt-6.1-sol:medium
+  commit: openai-codex/gpt-6.1-sol:low
+  tiny: openai-codex/gpt-6-luna:low
+  task: openai-codex/gpt-6.1-sol:medium
+  advisor: openai-codex/gpt-6.1-sol:xhigh
+  default: openai-codex/gpt-6.2-sol:medium
+  smol: openai-codex/gpt-6.1-terra:auto
+symbolPreset: ascii
+composer:
+  shape: band
+  tokenRate: false
+theme:
+  dark: dark-github
+  light: light
+update:
+  auto: true
+setupVersion: 3
+tui:
+  motion: none
+  colorfulMarkdown: false
+display:
+  smoothStreaming: false
+  shellVisualization: false
+statusLine:
+  preset: minimal
+  sessionAccent: false
+disabledExtensions:
+  - skill:bigquery-ai-ml
+  - skill:deepthink-dbt-model-quality-review
+  - skill:deepthink-knowledge-layer-topology-review
+  - skill:askhero-catchmeup
+  - skill:find-skills
+  - skill:datahub-airflow-yaml
+  - skill:datahub-bigquery-sql
+  - skill:datahub-python-style
+  - rule:codacy
+  - rule:go-add-cleanup
+  - rule:go-bench-loop
+  - rule:go-exp-promoted
+  - rule:go-ioutil
+  - rule:go-join-hostport
+  - rule:go-new-expr
+  - rule:go-rand-v2
+  - rule:go-range-int
+  - rule:rs-box-leak
+  - rule:rs-future-prelude
+  - rule:rs-lazylock
+  - rule:rs-match-ergonomics
+  - rule:rs-result-type
+  - rule:ts-bare-catch
+  - rule:ts-import-type
+  - rule:ts-no-any
+  - rule:ts-no-dynamic-import
+  - rule:ts-no-inline-cast-access
+  - rule:ts-no-local-is-record
+  - rule:ts-no-return-type
+  - rule:ts-no-test-timers
+  - rule:ts-no-tiny-functions
+  - rule:ts-promise-with-resolvers
+  - rule:ts-redundant-clear-guard
+  - rule:ts-set-map
+  - rule:ts-no-deprecated-leftovers
+enabledProviders:
+  - codex
+dev:
+  autoqaConsent: denied
+defaultThinkingLevel: auto
+codexResets:
+  autoRedeem5h: "no"
+  autoRedeemWeekly: "yes"
+cycleOrder:
+  - default
+  - smol
+  - slow

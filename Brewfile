@@ -1,3 +1,14 @@
+brew "autojump"
+brew "bun"
+brew "direnv"
+brew "fzf"
+brew "gh"
+brew "lsd"
+brew "neovim"
+brew "tmux"
+brew "uv"
 
-/* brew "brew install --cask hammerspoon" */
-brew "hammerspoon"
+cask "font-meslo-lg-nerd-font"
+cask "ghostty"
+cask "hammerspoon"
+cask "zed"
