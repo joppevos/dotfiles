@@ -26,6 +26,7 @@ keymap.json|$config_home/zed/keymap.json
 settings.json|$config_home/zed/settings.json
 nvim|$config_home/nvim
 ghostty/config|$config_home/ghostty/config
+herdr/config.toml|$config_home/herdr/config.toml
 omp/config.yml|$HOME/.omp/agent/config.yml
 EOF
 

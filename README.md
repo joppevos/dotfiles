@@ -50,10 +50,8 @@ Secrets (API tokens, etc.) do **not** live in this repo. They go in
 On a new machine, recreate that file with whatever tokens you need before
 sourcing `.zshrc`.
 
-Every new interactive shell auto-attaches to a tmux session (`main`) — see
-the guarded block at the bottom of `.zshrc`. It deliberately does nothing
-inside Zed's or JetBrains' integrated terminals, since replacing those login
-shells with `exec tmux` breaks their terminal UX.
+Interactive shells attach to the `main` tmux session.
+Herdr panes and Zed and JetBrains terminals keep their own shells.
 
 ## tmux
 
@@ -84,6 +82,16 @@ Run `omp login openai-codex` to sign in on the new Mac.
 The installer links `omp/config.yml` to `~/.omp/agent/config.yml`.
 This file stores model roles, interface preferences, and extension preferences.
 Credentials, plugins, skills, databases, and session history stay outside this repo.
+
+## Herdr TUI
+
+The Brewfile installs [Herdr TUI](https://herdr.dev/tui/) for workspace and agent management.
+The installer links `herdr/config.toml` to `~/.config/herdr/config.toml` by default.
+Run `herdr` to open a workspace. Start OMP directly in a Herdr pane.
+
+Herdr session snapshots stay outside this repo. They can contain local paths and agent session references.
+If you want to restore the workspace layout, back up `~/.config/herdr/session.json` separately.
+Restore project paths and agent history separately. The snapshot does not transfer running processes.
 
 ## Before you migrate
 

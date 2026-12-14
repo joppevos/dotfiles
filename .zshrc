@@ -111,10 +111,8 @@ export KUBECONFIG=~/.kube/config:~/.kube/config_aws
 # base16-tmux needs this to actually render its themed status bar
 export TINTED_TMUX_OPTION_STATUSBAR=1
 
-# Auto-attach to tmux on every new interactive shell, but never inside an IDE's
-# integrated terminal (Zed / JetBrains) — both spawn a login shell that isn't
-# expecting to be replaced by `exec`, and hijacking it breaks their terminal UX.
-if [[ $- == *i* ]] && command -v tmux &>/dev/null && [[ -z "$TMUX" ]]; then
+# Let Herdr and IDE terminals keep their own shells.
+if [[ $- == *i* && -z "${TMUX:-}" && -z "${HERDR_PANE_ID:-}" ]] && command -v tmux &>/dev/null; then
   case "$TERM_PROGRAM" in
     zed) ;; # Zed's integrated terminal: don't hijack it
     *)

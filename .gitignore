@@ -4,3 +4,5 @@
 
 /omp/*
 !/omp/config.yml
+/herdr/*
+!/herdr/config.toml
