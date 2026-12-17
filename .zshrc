@@ -113,8 +113,8 @@ export TINTED_TMUX_OPTION_STATUSBAR=1
 
 # Let Herdr and IDE terminals keep their own shells.
 if [[ $- == *i* && -z "${TMUX:-}" && -z "${HERDR_PANE_ID:-}" ]] && command -v tmux &>/dev/null; then
-  case "$TERM_PROGRAM" in
-    zed) ;; # Zed's integrated terminal: don't hijack it
+  case "${TERM_PROGRAM:-}:${TERM:-}" in
+    zed:*|ghostty:xterm-256color) ;; # Herdr desktop Core uses Ghostty's name, but not its default TERM.
     *)
       if [[ "$TERMINAL_EMULATOR" != "JetBrains-JediTerm" && -z "$INTELLIJ_ENVIRONMENT_READER" ]]; then
         exec tmux new-session -A -s main
